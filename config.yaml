@@ -1,0 +1,39 @@
+# Configuration centrale du projet (lue par utils/preprocessing.py et models/*.py)
+random_state: 42
+target: loan_status
+
+paths:
+  raw: data/raw/credit_risk_dataset.csv
+  interim: data/interim/credit_risk_clean.csv
+  processed_dir: data/processed
+  models_dir: models/v1
+  figures_dir: reports/figures
+  logs_dir: logs
+
+split:           # 70 / 15 / 15, stratifié sur la cible
+  val_size: 0.15
+  test_size: 0.15
+
+cleaning:        # règles de cohérence métier
+  max_age: 100           # au-delà : saisie erronée (144, 123 ans...)
+  max_emp_length: 60     # ancienneté professionnelle plausible
+  min_working_age: 14    # emp_length doit rester <= age - 14
+
+models:
+  cv_folds: 5            # validation croisée stratifiée (IC à 95 %)
+  logreg:                # Modèle 1 : baseline
+    C: 1.0
+    max_iter: 1000
+  random_forest:         # Modèle 2 : grille GridSearchCV (scoring = ROC-AUC)
+    grid:
+      model__n_estimators: [200, 400]
+      model__max_depth: [10, null]
+      model__min_samples_leaf: [2, 5]
+  xgboost:               # Modèle 3 : early stopping sur le set de validation
+    n_estimators: 1000   # plafond ; l'early stopping choisit le bon nombre
+    learning_rate: 0.05
+    max_depth: 4
+    subsample: 0.8
+    colsample_bytree: 0.8
+    min_child_weight: 3
+    early_stopping_rounds: 50
