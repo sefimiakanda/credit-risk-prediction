@@ -7,7 +7,20 @@ authors = [
     { name = "fidelemiakanda", email = "sefimiakanda@gmail.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "gradio>=6.33.0",
+    "imbalanced-learn>=0.14.2",
+    "joblib>=1.6.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "pyyaml>=6.0.4",
+    "scikit-learn>=1.9.1",
+    "scipy>=1.18.1",
+    "seaborn>=0.13.2",
+    "shap>=0.54.1",
+    "xgboost>=3.4.1",
+]
 
 [project.scripts]
 credit-risk-prediction = "credit_risk_prediction:main"
@@ -15,3 +28,14 @@ credit-risk-prediction = "credit_risk_prediction:main"
 [build-system]
 requires = ["uv_build>=0.12.4,<0.13.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "jupyter>=1.1.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
