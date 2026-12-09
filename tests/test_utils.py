@@ -4,7 +4,10 @@ import pandas as pd
 import pytest
 
 from utils.preprocessing import (
-    build_preprocessor, clean_data, load_config, split_data,
+    build_preprocessor,
+    clean_data,
+    load_config,
+    split_data,
 )
 
 CFG = {"max_age": 100, "max_emp_length": 60, "min_working_age": 14}

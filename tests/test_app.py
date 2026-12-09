@@ -6,8 +6,12 @@ import pytest
 import app
 from models.train_model import train_logreg
 from utils.explain import (
-    GROUP_LABELS, contribution_figure, feature_group, group_contributions,
-    shap_contributions, top_factors,
+    GROUP_LABELS,
+    contribution_figure,
+    feature_group,
+    group_contributions,
+    shap_contributions,
+    top_factors,
 )
 
 CFG = {"random_state": 42, "models": {"cv_folds": 3, "logreg": {"C": 1.0, "max_iter": 500}}}
@@ -54,10 +58,10 @@ def test_build_record_derives_effort_and_accepts_missing():
 
 
 @pytest.mark.parametrize("bad", [
-    dict(income=0), dict(income=None), dict(amount=-5), dict(emp=-1), dict(rate=150),
+    {"income": 0}, {"income": None}, {"amount": -5}, {"emp": -1}, {"rate": 150},
 ])
 def test_build_record_rejects_invalid_inputs(bad):
-    args = dict(income=40_000, amount=10_000, emp=3, rate=12.0)
+    args = {"income": 40_000, "amount": 10_000, "emp": 3, "rate": 12.0}
     args.update(bad)
     with pytest.raises(ValueError):
         app.build_record(30, args["income"], "RENT", args["emp"], "PERSONAL", "C", args["amount"], args["rate"], "N", 4)
@@ -72,7 +76,7 @@ def test_every_encoded_column_belongs_to_a_known_group():
 
 
 def test_grouping_preserves_additivity_and_sorts_by_impact(bundle):
-    pipe, thr, stub = bundle
+    pipe, _thr, stub = bundle
     out = app.analyse(*app.EXAMPLES[2], bundle=bundle)
     X = pd.DataFrame([{c: out["record"][c] for c in app.RAW_FEATURES}])
     raw = shap_contributions(pipe, stub, X)
@@ -119,7 +123,10 @@ def test_examples_are_valid_and_riskiest_scores_highest(bundle):
 
 def test_batch_contributions_match_single_and_group_additively(bundle):
     from utils.explain import (
-        effect_by_category, global_importance, group_contributions_batch, shap_contributions_batch,
+        effect_by_category,
+        global_importance,
+        group_contributions_batch,
+        shap_contributions_batch,
     )
     pipe, _, stub = bundle
     rng = np.random.default_rng(5)

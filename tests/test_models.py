@@ -9,7 +9,10 @@ import pytest
 from models.predict import RAW_FEATURES, load_model, predict_one, risk_level
 from models.train_model import feature_importance, get_feature_names, train_logreg
 from utils.metrics import (
-    best_f1_threshold, confidence_interval, cross_val_ci, evaluate_binary,
+    best_f1_threshold,
+    confidence_interval,
+    cross_val_ci,
+    evaluate_binary,
 )
 
 CFG = {"random_state": 42, "models": {"cv_folds": 3, "logreg": {"C": 1.0, "max_iter": 500}}}

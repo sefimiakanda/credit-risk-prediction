@@ -15,12 +15,16 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from models.predict import load_model  # noqa: E402
-from utils.explain import (  # noqa: E402
-    GROUP_LABELS, build_explainer, effect_by_category, global_importance,
-    group_contributions_batch, shap_contributions_batch,
+from models.predict import load_model
+from utils.explain import (
+    GROUP_LABELS,
+    build_explainer,
+    effect_by_category,
+    global_importance,
+    group_contributions_batch,
+    shap_contributions_batch,
 )
-from utils.preprocessing import load_config  # noqa: E402
+from utils.preprocessing import load_config
 
 N_SAMPLE = 1500
 

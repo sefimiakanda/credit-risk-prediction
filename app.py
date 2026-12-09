@@ -12,8 +12,14 @@ import pandas as pd
 
 from models.predict import RAW_FEATURES, load_model, predict_one
 from utils.explain import (
-    HOME_LABELS, INTENT_LABELS, build_explainer, contribution_figure, factors_markdown,
-    group_contributions, shap_contributions, top_factors,
+    HOME_LABELS,
+    INTENT_LABELS,
+    build_explainer,
+    contribution_figure,
+    factors_markdown,
+    group_contributions,
+    shap_contributions,
+    top_factors,
 )
 
 logger = logging.getLogger(__name__)

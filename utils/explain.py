@@ -196,7 +196,9 @@ def effect_by_category(grouped: pd.DataFrame, group: str, values: pd.Series, bin
 # --------------------------------------------------------------------------- #
 def contribution_figure(grouped: pd.Series, record: dict, top: int = 8):
     """Barres horizontales : rouge = pousse vers le défaut, vert = rassure."""
-    from matplotlib.figure import Figure        # pas de pyplot : pas d'état global côté serveur
+    from matplotlib.figure import (
+        Figure,  # pas de pyplot : pas d'état global côté serveur
+    )
 
     s = grouped.head(top)[::-1]
     labels = [f"{GROUP_LABELS[g]} = {format_value(g, record)}" for g in s.index]
