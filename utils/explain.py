@@ -144,8 +144,8 @@ def _xgboost_native(model, X_t: pd.DataFrame) -> np.ndarray:
     return contribs[:, :-1]          # dernière colonne = biais
 
 
-def shap_contributions(pipe, explainer, X_raw: pd.DataFrame) -> pd.Series:
-    """Contributions SHAP (échelle log-odds) de chaque colonne encodée, pour UNE ligne."""
+def shap_contributions_batch(pipe, explainer, X_raw: pd.DataFrame) -> pd.DataFrame:
+    """Contributions SHAP (log-odds) de chaque colonne encodée, une ligne par observation."""
     model = pipe.named_steps["model"]
     X_t = pipe.named_steps["preprocessor"].transform(X_raw)
     values = None
@@ -158,7 +158,37 @@ def shap_contributions(pipe, explainer, X_raw: pd.DataFrame) -> pd.Series:
         if not hasattr(model, "get_booster"):
             raise RuntimeError("Explication indisponible pour ce modèle.")
         values = _xgboost_native(model, X_t)
-    return pd.Series(_positive_class(values)[0], index=X_t.columns)
+    return pd.DataFrame(_positive_class(values), columns=X_t.columns, index=X_raw.index)
+
+
+def shap_contributions(pipe, explainer, X_raw: pd.DataFrame) -> pd.Series:
+    """Contributions SHAP pour UNE ligne (la première de X_raw)."""
+    return shap_contributions_batch(pipe, explainer, X_raw.iloc[:1]).iloc[0]
+
+
+def group_contributions_batch(contribs: pd.DataFrame) -> pd.DataFrame:
+    """Regroupe les colonnes encodées par variable d'origine (une colonne par groupe)."""
+    return contribs.T.groupby(feature_group).sum().T
+
+
+def global_importance(grouped: pd.DataFrame) -> pd.DataFrame:
+    """Importance globale : |SHAP| moyen par variable, part relative et libellé."""
+    imp = grouped.abs().mean().sort_values(ascending=False)
+    return pd.DataFrame({
+        "variable": [GROUP_LABELS[g] for g in imp.index],
+        "mean_abs_shap": imp.values,
+        "share_pct": imp.values / imp.sum() * 100,
+    }, index=imp.index)
+
+
+def effect_by_category(grouped: pd.DataFrame, group: str, values: pd.Series, bins=None) -> pd.DataFrame:
+    """SHAP moyen d'une variable selon ses modalités (ou ses tranches si `bins` est donné).
+
+    > 0 : la modalité pousse en moyenne vers le défaut ; < 0 : elle rassure.
+    """
+    key = pd.cut(values, bins=bins) if bins is not None else values
+    out = grouped[group].groupby(key, observed=True).agg(shap_moyen="mean", n="size")
+    return out.round(3)
 
 
 # --------------------------------------------------------------------------- #

@@ -1,0 +1,15 @@
+# Ne pas envoyer dans l'image : données, notebooks, tests, caches...
+.git
+.github
+.venv
+__pycache__
+*.pyc
+.env
+data
+notebooks
+tests
+reports
+logs
+space
+.ipynb_checkpoints
+# les modèles (models/) ne sont PAS exclus : l'application en a besoin

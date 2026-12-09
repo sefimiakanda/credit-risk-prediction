@@ -1,10 +1,22 @@
-# Python-generated files
+# Environnement / Python
+.venv/
 __pycache__/
-*.py[oc]
-build/
-dist/
-wheels/
-*.egg-info
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.env
 
-# Virtual environments
-.venv
+# Données (seuls les dossiers sont versionnés)
+data/raw/*
+data/interim/*
+data/processed/*
+!data/**/.gitkeep
+
+# Modèles lourds et logs
+*.pkl
+*.joblib
+logs/*.txt
+
+# Dossier de déploiement généré par scripts/export_space.py
+space/
